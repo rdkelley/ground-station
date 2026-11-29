@@ -9,6 +9,7 @@ app.use(cors())
 app.use(express.json())
 
 const PAGE_SIZE = 25
+const STATUSES = ['healthy', 'warning', 'critical']
 
 /**
  * This file contains the server's endpoints, responses and input validation.
@@ -73,16 +74,34 @@ app.post('/telemetry', (req: Request, res: Response) => {
             return res.status(400).json({ message: `${r} is missing` })
         }
     }
-    // Altitude must be positive
-    if (req.body.altitude < 0) {
+    const { satelliteId, timestamp, altitude, velocity, status } = req.body
+
+    // Satellite ID must be a non-empty string
+    if (typeof satelliteId !== 'string' || satelliteId.trim() === '') {
+        return res.status(422).json({ message: 'satelliteId must be a non-empty string' })
+    }
+    // Altitude must be a positive number
+    if (!Number.isFinite(altitude)) {
+        return res.status(422).json({ message: 'Altitude must be a number' })
+    }
+    if (altitude < 0) {
         return res.status(422).json({ message: 'Altitude is negative' })
     }
-    // Velocity must be positive
-    if (req.body.velocity < 0) {
+    // Velocity must be a positive number
+    if (!Number.isFinite(velocity)) {
+        return res.status(422).json({ message: 'Velocity must be a number' })
+    }
+    if (velocity < 0) {
         return res.status(422).json({ message: 'Velocity is negative' })
     }
+    // Status must be one of the known values
+    if (!STATUSES.includes(status)) {
+        return res.status(422).json({
+            message: `Status must be one of: ${STATUSES.join(', ')}`,
+        })
+    }
     // Timestamp must be valid ISO 8601
-    if (!isIsoDateTime(req.body.timestamp)) {
+    if (typeof timestamp !== 'string' || !isIsoDateTime(timestamp)) {
         return res.status(422).json({
             message: 'Timestamp is not a valid ISO 8601 datetime',
         })

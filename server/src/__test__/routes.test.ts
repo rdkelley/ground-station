@@ -88,6 +88,20 @@ test('POST /telemetry returns 422 if velocity is negative', async () => {
     })
     assert.equal(res.status, 422)
 })
+test('POST /telemetry returns 422 if altitude is a string', async () => {
+    const res = await fetch(`${url}/telemetry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            satelliteId: 'TEST-2',
+            timestamp: '2026-11-21T12:00:00Z',
+            altitude: 'abc',
+            velocity: 7.6,
+            status: 'healthy',
+        }),
+    })
+    assert.equal(res.status, 422)
+})
 test('POST /telemetry returns 422 if timestamp is not valid ISO 8601', async () => {
     const res = await fetch(`${url}/telemetry`, {
         method: 'POST',
