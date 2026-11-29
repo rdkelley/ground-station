@@ -17,6 +17,8 @@ All server endpoints are covered by at least 1 test, although this could be expa
 
 I wish I could reduce the number of dev dependencies in `/gui` -- they are installed automatically by Vue's app creator; most have to do with linting, which I selected. I try to keep production dependencies to a minimum.
 
+**Note:** `main` is the application as submitted at the deadline, commit `b4f770f` (except for this note). Any improvements or bug fixes made afterwards are on separate branches, each linked to an issue.
+
 ## Quick Start
 
 **The application is deployed at <https://main.d1picqe4uvgggp.amplifyapp.com>**
