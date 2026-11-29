@@ -130,6 +130,6 @@ test('DELETE /telemetry/{satid} deletes a satellite', async () => {
     const res = await fetch(`${url}/telemetry/TEST-DEL`, { method: 'DELETE' })
     assert.equal(res.status, 200)
 
-    const getDel = await fetch(`${url}/telemetry/DELETE-ME`)
+    const getDel = await fetch(`${url}/telemetry/TEST-DEL`)
     assert.equal(getDel.status, 404)
 })
